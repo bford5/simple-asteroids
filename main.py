@@ -1,6 +1,9 @@
+# type: ignore
 import pygame
+# ^^ for some reason there is an import warning, but everything works fine; setting explicit ignore for now
 
 from constants import *
+from player import Player
 
 def main():
     
@@ -8,6 +11,9 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
+
+    
+    the_player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
 
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -21,6 +27,7 @@ def main():
 
         
         screen.fill("black")
+        the_player.draw(screen)
         pygame.display.flip()
         
         # framerate 60fps
