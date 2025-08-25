@@ -1,7 +1,7 @@
 # type: ignore
 import pygame
 # ^^ for some reason there is an import warning, but everything works fine; setting explicit ignore for now
-
+import sys
 from constants import *
 from player import Player
 from asteroid import Asteroid
@@ -38,7 +38,9 @@ def main():
         
         updatable_groups.update(dt)
 
-        
+        for asteroid in asteroid_groups:
+            if the_player.is_colliding(asteroid):
+                sys.exit("Game over!")
 
         screen.fill("black")
         # the_player.update(dt)
