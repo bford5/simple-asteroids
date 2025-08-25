@@ -4,6 +4,8 @@ import pygame
 
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     
@@ -14,10 +16,14 @@ def main():
 
     updatable_groups = pygame.sprite.Group()
     drawable_groups = pygame.sprite.Group()
+    asteroid_groups = pygame.sprite.Group()
     
     Player.containers = (updatable_groups, drawable_groups)
+    Asteroid.containers = (asteroid_groups,updatable_groups, drawable_groups)
+    AsteroidField.containers = (updatable_groups)
     
     the_player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
+    asteroid_field = AsteroidField()
 
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -31,6 +37,8 @@ def main():
                 return
         
         updatable_groups.update(dt)
+
+        
 
         screen.fill("black")
         # the_player.update(dt)
