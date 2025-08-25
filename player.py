@@ -15,6 +15,7 @@ class Player(CircleShape):
         # self.acceleration = 1000
         # self.drag = 0.9
         # self.rotation_speed = 1000
+        self.shot_cooldown = 0
 
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), 2)
@@ -49,11 +50,16 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             self.move(-dt)
 
-        if keys[pygame.K_SPACE]:
-            self.shoot()
+        if self.shot_cooldown <= 0:
+            if keys[pygame.K_SPACE]:
+                self.shoot()
+                self.shot_cooldown = PLAYER_SHOOT_COOLDOWN
+        
+        self.shot_cooldown -= dt
         
         if keys[pygame.K_ESCAPE]:
             sys.exit("Game exited")
+
 
     def shoot(self):
         # shot = Shot(self.position.x, self.position.y, SHOT_RADIUS)
