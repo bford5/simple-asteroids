@@ -44,12 +44,13 @@ def main():
         for asteroid in asteroid_groups:
             if the_player.is_colliding(asteroid):
                 sys.exit("Game over!")
+            for shot in shot_groups:
+                if asteroid.is_colliding(shot):
+                    shot.kill()
+                    asteroid.split()
 
         screen.fill("black")
-        # the_player.update(dt)
-        # the_player.draw(screen)
-        # updatable_groups.update(dt)
-        # drawable_groups.draw(screen)
+
         for drawable in drawable_groups:
             drawable.draw(screen)
         pygame.display.flip()
