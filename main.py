@@ -27,6 +27,7 @@ def main():
 
         
         screen.fill("black")
+        the_player.update(dt)
         the_player.draw(screen)
         pygame.display.flip()
         
